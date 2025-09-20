@@ -1,0 +1,16 @@
+{
+  "neo4j": {
+    "uri": "bolt://localhost:7687",
+    "username": "neo4j",
+    "password": "resumepass123"
+  },
+  "anthropic": {
+    "api_key": "your_anthropic_api_key_here"
+  },
+  "server": {
+    "backend_port": 2132,
+    "frontend_port": 3023,
+    "backend_host": "localhost",
+    "frontend_host": "localhost"
+  }
+}

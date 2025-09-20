@@ -1,0 +1,46 @@
+{
+  "personal_info": {
+    "name": "string",
+    "email": "string", 
+    "phone": "string or null",
+    "address": "string or null",
+    "linkedin": "string or null",
+    "website": "string or null"
+  },
+  "summary": "string or null",
+  "experience": [
+    {
+      "company": "string",
+      "position": "string", 
+      "start_date": "string (YYYY-MM format)",
+      "end_date": "string (YYYY-MM format) or null for current",
+      "description": "string",
+      "achievements": ["string"],
+      "skills_used": ["string"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "string",
+      "degree": "string",
+      "field_of_study": "string", 
+      "graduation_date": "string (YYYY-MM format) or null",
+      "gpa": "string or null"
+    }
+  ],
+  "skills": [
+    {
+      "name": "string",
+      "category": "string (technical, soft_skill, language, etc.)",
+      "proficiency_level": "string (beginner, intermediate, advanced, expert) or null"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "string",
+      "issuer": "string",
+      "date_earned": "string (YYYY-MM format) or null",
+      "expiry_date": "string (YYYY-MM format) or null"
+    }
+  ]
+}

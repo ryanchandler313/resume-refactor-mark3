@@ -1,0 +1,23 @@
+{
+  "company": "string",
+  "position": "string",
+  "location": "string or null",
+  "salary_range": "string or null", 
+  "job_type": "string (full-time, part-time, contract, etc.) or null",
+  "description": "string",
+  "requirements": [
+    {
+      "requirement": "string",
+      "type": "string (required, preferred, nice_to_have)",
+      "category": "string (technical, soft_skill, experience, education, certification)"
+    }
+  ],
+  "responsibilities": ["string"],
+  "benefits": ["string"],
+  "qualifications": {
+    "education": "string or null",
+    "experience_years": "number or null",
+    "required_skills": ["string"],
+    "preferred_skills": ["string"]
+  }
+}
