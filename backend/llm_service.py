@@ -1,29 +1,40 @@
 import json
+import os
 import anthropic
 from typing import Dict, Any
 
 class LLMService:
     def __init__(self):
-        with open('../config/config.json', 'r') as f:
+        # Get the current directory and build relative paths
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        base_dir = os.path.dirname(current_dir)
+        
+        config_path = os.path.join(base_dir, 'config', 'config.json')
+        with open(config_path, 'r') as f:
             config = json.load(f)
         
         self.client = anthropic.Anthropic(
             api_key=config['anthropic']['api_key']
         )
         
-        with open('../json_structures/resume_template.json', 'r') as f:
+        resume_template_path = os.path.join(base_dir, 'json_structures', 'resume_template.json')
+        with open(resume_template_path, 'r') as f:
             self.resume_template = json.load(f)
         
-        with open('../json_structures/job_description_template.json', 'r') as f:
+        job_template_path = os.path.join(base_dir, 'json_structures', 'job_description_template.json')
+        with open(job_template_path, 'r') as f:
             self.job_template = json.load(f)
         
-        with open('../prompts/resume_parsing.txt', 'r') as f:
+        resume_prompt_path = os.path.join(base_dir, 'prompts', 'resume_parsing.txt')
+        with open(resume_prompt_path, 'r') as f:
             self.resume_prompt = f.read()
         
-        with open('../prompts/job_parsing.txt', 'r') as f:
+        job_prompt_path = os.path.join(base_dir, 'prompts', 'job_parsing.txt')
+        with open(job_prompt_path, 'r') as f:
             self.job_prompt = f.read()
         
-        with open('../prompts/comparison.txt', 'r') as f:
+        comparison_prompt_path = os.path.join(base_dir, 'prompts', 'comparison.txt')
+        with open(comparison_prompt_path, 'r') as f:
             self.comparison_prompt = f.read()
     
     async def process_resume(self, resume_text: str) -> Dict[str, Any]:
