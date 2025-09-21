@@ -3,20 +3,56 @@
     "name": "string",
     "email": "string", 
     "phone": "string or null",
-    "address": "string or null",
+    "address": {
+      "street": "string or null",
+      "city": "string or null",
+      "state": "string or null",
+      "zip_code": "string or null",
+      "country": "string or null"
+    },
     "linkedin": "string or null",
-    "website": "string or null"
+    "website": "string or null",
+    "github": "string or null",
+    "portfolio": "string or null",
+    "social_profiles": [
+      {
+        "platform": "string",
+        "url": "string"
+      }
+    ]
   },
   "summary": "string or null",
+  "objective": "string or null",
   "experience": [
     {
       "company": "string",
       "position": "string", 
       "start_date": "string (YYYY-MM format)",
       "end_date": "string (YYYY-MM format) or null for current",
+      "location": "string or null",
+      "employment_type": "string (full-time, part-time, contract, internship, freelance) or null",
       "description": "string",
       "achievements": ["string"],
-      "skills_used": ["string"]
+      "responsibilities": ["string"],
+      "skills_used": ["string"],
+      "technologies": ["string"],
+      "metrics": [
+        {
+          "description": "string",
+          "value": "string or number",
+          "unit": "string or null"
+        }
+      ],
+      "team_size": "number or null",
+      "budget_managed": "string or null",
+      "projects": [
+        {
+          "name": "string",
+          "description": "string",
+          "technologies": ["string"],
+          "url": "string or null"
+        }
+      ]
     }
   ],
   "education": [
@@ -25,14 +61,26 @@
       "degree": "string",
       "field_of_study": "string", 
       "graduation_date": "string (YYYY-MM format) or null",
-      "gpa": "string or null"
+      "gpa": "string or null",
+      "location": "string or null",
+      "honors": ["string"],
+      "relevant_coursework": ["string"],
+      "thesis_project": {
+        "title": "string or null",
+        "description": "string or null",
+        "advisor": "string or null"
+      },
+      "activities": ["string"]
     }
   ],
   "skills": [
     {
       "name": "string",
-      "category": "string (technical, soft_skill, language, etc.)",
-      "proficiency_level": "string (beginner, intermediate, advanced, expert) or null"
+      "category": "string (technical, soft_skill, language, tool, framework, database, etc.)",
+      "proficiency_level": "string (beginner, intermediate, advanced, expert) or null",
+      "years_experience": "number or null",
+      "last_used": "string (YYYY-MM format) or null",
+      "context": "string or null"
     }
   ],
   "certifications": [
@@ -40,7 +88,102 @@
       "name": "string",
       "issuer": "string",
       "date_earned": "string (YYYY-MM format) or null",
-      "expiry_date": "string (YYYY-MM format) or null"
+      "expiry_date": "string (YYYY-MM format) or null",
+      "credential_id": "string or null",
+      "credential_url": "string or null",
+      "skills_covered": ["string"]
     }
-  ]
+  ],
+  "languages": [
+    {
+      "language": "string",
+      "proficiency": "string (native, fluent, advanced, intermediate, beginner)",
+      "certifications": ["string"]
+    }
+  ],
+  "publications": [
+    {
+      "title": "string",
+      "authors": ["string"],
+      "publication": "string",
+      "date": "string (YYYY-MM format) or null",
+      "url": "string or null",
+      "doi": "string or null"
+    }
+  ],
+  "patents": [
+    {
+      "title": "string",
+      "patent_number": "string",
+      "date_filed": "string (YYYY-MM format) or null",
+      "date_granted": "string (YYYY-MM format) or null",
+      "inventors": ["string"],
+      "description": "string or null"
+    }
+  ],
+  "awards": [
+    {
+      "name": "string",
+      "issuer": "string",
+      "date": "string (YYYY-MM format) or null",
+      "description": "string or null"
+    }
+  ],
+  "volunteer_experience": [
+    {
+      "organization": "string",
+      "role": "string",
+      "start_date": "string (YYYY-MM format)",
+      "end_date": "string (YYYY-MM format) or null",
+      "description": "string",
+      "achievements": ["string"],
+      "skills_used": ["string"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "string",
+      "description": "string",
+      "start_date": "string (YYYY-MM format) or null",
+      "end_date": "string (YYYY-MM format) or null",
+      "status": "string (completed, ongoing, paused) or null",
+      "technologies": ["string"],
+      "url": "string or null",
+      "github_url": "string or null",
+      "achievements": ["string"],
+      "team_size": "number or null",
+      "role": "string or null"
+    }
+  ],
+  "professional_memberships": [
+    {
+      "organization": "string",
+      "membership_type": "string or null",
+      "start_date": "string (YYYY-MM format) or null",
+      "end_date": "string (YYYY-MM format) or null",
+      "position": "string or null"
+    }
+  ],
+  "conferences_workshops": [
+    {
+      "name": "string",
+      "type": "string (conference, workshop, seminar, etc.)",
+      "date": "string (YYYY-MM format) or null",
+      "location": "string or null",
+      "role": "string (attendee, speaker, organizer, etc.)",
+      "presentation_title": "string or null"
+    }
+  ],
+  "additional_sections": [
+    {
+      "section_name": "string",
+      "content": "string or array"
+    }
+  ],
+  "metadata": {
+    "created_at": "string (ISO timestamp)",
+    "updated_at": "string (ISO timestamp)",
+    "version": "string",
+    "source": "string (uploaded, manual, imported, etc.)"
+  }
 }

@@ -1,9 +1,10 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 import json
 import asyncio
-from typing import Optional
+from typing import Optional, Dict, Any
 import os
 import uuid
 from datetime import datetime
@@ -24,6 +25,13 @@ app.add_middleware(
 stored_resumes = []
 stored_jobs = []
 stored_comparisons = []
+stored_improved_resumes = []
+
+# Pydantic models
+class ImproveResumeRequest(BaseModel):
+    resume_id: str
+    job_id: str
+    applied_improvements: Dict[str, str]
 
 try:
     llm_service = DirectLLMService()
@@ -200,6 +208,67 @@ async def debug_comparison(resume_id: str, job_id: str):
         }
     else:
         raise HTTPException(status_code=500, detail="LLM service not available")
+
+@app.post("/generate-improved-resume")
+async def generate_improved_resume(request: ImproveResumeRequest):
+    """Generate an improved resume based on applied improvements"""
+    resume = next((r for r in stored_resumes if r['id'] == request.resume_id), None)
+    job = next((j for j in stored_jobs if j['id'] == request.job_id), None)
+    
+    if not resume or not job:
+        raise HTTPException(status_code=404, detail="Resume or job description not found")
+    
+    if not llm_service:
+        raise HTTPException(status_code=500, detail="LLM service not available")
+    
+    try:
+        # Get the original resume data
+        original_resume = resume['parsed_content']
+        
+        # Apply the improvements to create an improved resume structure
+        improved_resume = await llm_service.apply_improvements_to_resume(
+            original_resume, 
+            request.applied_improvements
+        )
+        
+        # Store the improved resume
+        improved_resume_id = str(uuid.uuid4())
+        improved_resume_data = {
+            "id": improved_resume_id,
+            "original_resume_id": request.resume_id,
+            "job_id": request.job_id,
+            "applied_improvements": request.applied_improvements,
+            "improved_content": improved_resume,
+            "created_at": datetime.now().isoformat(),
+            "status": "completed"
+        }
+        
+        stored_improved_resumes.append(improved_resume_data)
+        
+        return {
+            "improved_resume_id": improved_resume_id,
+            "status": "success",
+            "message": "Improved resume generated successfully"
+        }
+        
+    except Exception as e:
+        print(f"❌ Failed to generate improved resume: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to generate improved resume: {str(e)}")
+
+@app.get("/improved-resume/{improved_resume_id}")
+async def get_improved_resume(improved_resume_id: str):
+    """Get an improved resume by ID for preview"""
+    improved_resume = next((r for r in stored_improved_resumes if r['id'] == improved_resume_id), None)
+    
+    if not improved_resume:
+        raise HTTPException(status_code=404, detail="Improved resume not found")
+    
+    return {
+        "improved_resume_id": improved_resume_id,
+        "improved_resume": improved_resume,
+        "original_resume_id": improved_resume.get('original_resume_id'),
+        "created_at": improved_resume.get('created_at')
+    }
 
 async def extract_text(content: bytes, filename: str) -> str:
     if filename.endswith('.txt'):

@@ -1,23 +1,168 @@
 {
-  "company": "string",
-  "position": "string",
-  "location": "string or null",
-  "salary_range": "string or null", 
-  "job_type": "string (full-time, part-time, contract, etc.) or null",
+  "company": {
+    "name": "string",
+    "industry": "string or null",
+    "size": "string or null",
+    "description": "string or null",
+    "website": "string or null",
+    "headquarters": "string or null",
+    "culture": ["string"]
+  },
+  "position": {
+    "title": "string",
+    "level": "string (entry, junior, mid, senior, lead, principal, director, vp, c-level) or null",
+    "department": "string or null",
+    "reports_to": "string or null",
+    "team_size": "number or null"
+  },
+  "location": {
+    "city": "string or null",
+    "state": "string or null", 
+    "country": "string or null",
+    "remote_policy": "string (on-site, remote, hybrid) or null",
+    "travel_required": "string or null"
+  },
+  "compensation": {
+    "salary_range": {
+      "min": "number or null",
+      "max": "number or null",
+      "currency": "string or null",
+      "frequency": "string (hourly, monthly, yearly) or null"
+    },
+    "bonus": "string or null",
+    "equity": "string or null",
+    "commission": "string or null"
+  },
+  "employment": {
+    "type": "string (full-time, part-time, contract, temporary, internship, freelance)",
+    "duration": "string or null",
+    "start_date": "string or null",
+    "schedule": "string or null",
+    "visa_sponsorship": "boolean or null"
+  },
   "description": "string",
   "requirements": [
     {
       "requirement": "string",
-      "type": "string (required, preferred, nice_to_have)",
-      "category": "string (technical, soft_skill, experience, education, certification)"
+      "type": "string (required, preferred, nice_to_have, disqualifying)",
+      "category": "string (technical, soft_skill, experience, education, certification, language, tool, framework)",
+      "proficiency_level": "string (beginner, intermediate, advanced, expert) or null",
+      "years_required": "number or null",
+      "alternatives": ["string"]
     }
   ],
-  "responsibilities": ["string"],
-  "benefits": ["string"],
+  "responsibilities": [
+    {
+      "responsibility": "string",
+      "category": "string (primary, secondary, occasional)",
+      "percentage_of_time": "number or null"
+    }
+  ],
+  "technical_requirements": {
+    "programming_languages": [
+      {
+        "language": "string",
+        "proficiency": "string (beginner, intermediate, advanced, expert)",
+        "required": "boolean"
+      }
+    ],
+    "frameworks": ["string"],
+    "databases": ["string"],
+    "tools": ["string"],
+    "platforms": ["string"],
+    "methodologies": ["string"],
+    "version_control": ["string"],
+    "cloud_platforms": ["string"],
+    "operating_systems": ["string"]
+  },
+  "soft_skills": [
+    {
+      "skill": "string",
+      "importance": "string (critical, important, preferred)",
+      "context": "string or null"
+    }
+  ],
+  "benefits": {
+    "health_insurance": "string or null",
+    "dental_insurance": "string or null",
+    "vision_insurance": "string or null",
+    "retirement_plan": "string or null",
+    "pto_days": "number or null",
+    "sick_days": "number or null",
+    "parental_leave": "string or null",
+    "professional_development": "string or null",
+    "remote_work": "string or null",
+    "flexible_hours": "boolean or null",
+    "gym_membership": "boolean or null",
+    "free_meals": "boolean or null",
+    "commuter_benefits": "string or null",
+    "other_benefits": ["string"]
+  },
   "qualifications": {
-    "education": "string or null",
-    "experience_years": "number or null",
-    "required_skills": ["string"],
-    "preferred_skills": ["string"]
+    "education": {
+      "degree_required": "string (high_school, associate, bachelor, master, phd) or null",
+      "field_of_study": ["string"],
+      "gpa_requirement": "number or null",
+      "alternatives_accepted": "boolean or null"
+    },
+    "experience": {
+      "total_years": "number or null",
+      "industry_years": "number or null",
+      "similar_role_years": "number or null",
+      "leadership_years": "number or null"
+    },
+    "certifications": [
+      {
+        "certification": "string",
+        "required": "boolean",
+        "preferred_issuer": "string or null"
+      }
+    ],
+    "languages": [
+      {
+        "language": "string",
+        "proficiency": "string (conversational, business, fluent, native)",
+        "required": "boolean"
+      }
+    ]
+  },
+  "application_process": {
+    "application_deadline": "string (YYYY-MM-DD format) or null",
+    "expected_start_date": "string (YYYY-MM-DD format) or null",
+    "interview_process": ["string"],
+    "required_documents": ["string"],
+    "contact_person": {
+      "name": "string or null",
+      "title": "string or null",
+      "email": "string or null"
+    }
+  },
+  "growth_opportunities": {
+    "career_path": "string or null",
+    "mentorship": "boolean or null",
+    "training_programs": ["string"],
+    "conference_attendance": "boolean or null",
+    "certification_support": "boolean or null"
+  },
+  "work_environment": {
+    "company_size": "string or null",
+    "team_structure": "string or null",
+    "collaboration_style": "string or null",
+    "meeting_frequency": "string or null",
+    "communication_tools": ["string"],
+    "development_methodology": "string or null"
+  },
+  "diversity_inclusion": {
+    "equal_opportunity": "boolean or null",
+    "diversity_statement": "string or null",
+    "accommodation_statement": "string or null"
+  },
+  "metadata": {
+    "job_id": "string or null",
+    "posted_date": "string (YYYY-MM-DD format) or null",
+    "updated_date": "string (YYYY-MM-DD format) or null",
+    "source": "string (company_website, job_board, recruiter, etc.) or null",
+    "urgency": "string (low, medium, high, urgent) or null",
+    "hiring_manager": "string or null"
   }
 }
